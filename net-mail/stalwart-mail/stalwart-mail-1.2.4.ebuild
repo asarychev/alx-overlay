@@ -878,7 +878,7 @@ LICENSE+="
 	|| ( CC0-1.0 MIT-0 )
 "
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="~amd64 ~arm64"
 IUSE="azure enterprise +exchange +jemalloc kafka +keep mysql nats postgres redis +rocksdb s3 sqlite zenoh"
 # A data store is needed. FoundationDB is left out: it needs the system libfdb_c.
 REQUIRED_USE="
