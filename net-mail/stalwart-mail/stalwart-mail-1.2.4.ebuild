@@ -849,7 +849,7 @@ declare -A GIT_CRATES=(
 )
 
 RUST_MIN_VER="1.98.0"
-LLVM_COMPAT=( {20..22} )
+LLVM_COMPAT=( {20..23} )
 # libclang is only needed with USE=rocksdb (bindgen)
 LLVM_OPTIONAL=1
 inherit cargo llvm-r2 toolchain-funcs
