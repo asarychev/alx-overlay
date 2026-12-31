@@ -18,5 +18,11 @@ curl -fsSL -o "$TMP_DIR/geosite.dat" \
 install -m 644 "$TMP_DIR/geoip.dat" "$ASSET_DIR/geoip.dat"
 install -m 644 "$TMP_DIR/geosite.dat" "$ASSET_DIR/geosite.dat"
 
-systemctl try-restart xray.service
+if [[ -d /run/systemd/system ]]; then
+	systemctl try-restart xray.service
+elif command -v rc-service >/dev/null 2>&1; then
+	if rc-service xray status >/dev/null 2>&1; then
+		rc-service xray restart
+	fi
+fi
 
