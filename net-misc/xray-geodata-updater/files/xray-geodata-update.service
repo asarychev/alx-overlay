@@ -1,0 +1,9 @@
+[Unit]
+Description=Update Xray geoip.dat and geosite.dat
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/update-xray-geodata
+

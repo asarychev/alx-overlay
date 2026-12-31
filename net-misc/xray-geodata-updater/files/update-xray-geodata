@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ASSET_DIR="/usr/share/xray"
+TMP_DIR="$(mktemp -d)"
+trap 'rm -rf "$TMP_DIR"' EXIT
+
+mkdir -p "$ASSET_DIR"
+
+curl -fsSL -o "$TMP_DIR/geoip.dat" \
+	https://github.com/v2fly/geoip/releases/latest/download/geoip.dat
+
+curl -fsSL -o "$TMP_DIR/geosite.dat" \
+	https://github.com/v2fly/domain-list-community/releases/latest/download/dlc.dat
+
+[[ -s "$TMP_DIR/geoip.dat" && -s "$TMP_DIR/geosite.dat" ]]
+
+install -m 644 "$TMP_DIR/geoip.dat" "$ASSET_DIR/geoip.dat"
+install -m 644 "$TMP_DIR/geosite.dat" "$ASSET_DIR/geosite.dat"
+
+systemctl try-restart xray.service
+

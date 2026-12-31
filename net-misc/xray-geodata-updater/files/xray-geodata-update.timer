@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly Xray geodata update
+
+[Timer]
+OnCalendar=weekly
+RandomizedDelaySec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+
