@@ -12,7 +12,7 @@ SRC_URI="
 	arm64? ( https://github.com/bulwarkmail/webmail/releases/download/${PV}/bulwark-standalone-${PV}-linux-arm64.tar.gz )
 "
 
-S="${WORKDIR}"
+S="${WORKDIR}/bulwark-standalone"
 LICENSE="AGPL-3"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
@@ -30,16 +30,23 @@ RDEPEND="
 	systemd? ( sys-apps/systemd )
 "
 
+QA_PREBUILT="/opt/bulwark/*"
+
 src_install() {
 	local dest="/opt/bulwark"
 
 	insinto "${dest}"
 	doins -r .
 
+	if ! use elibc_musl; then
+		rm -rf "${ED}${dest}/node_modules/@img/"*linuxmusl* || die
+	fi
+
 	# Ensure state and config directories exist
 	keepdir /var/lib/bulwark
 	fowners bulwark:bulwark /var/lib/bulwark
 	fperms 0750 /var/lib/bulwark
+	dosym /var/lib/bulwark /opt/bulwark/data
 
 	insinto /etc/bulwark
 	newins "${FILESDIR}/bulwark.env" bulwark.env

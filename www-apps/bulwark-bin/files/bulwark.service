@@ -12,6 +12,7 @@ EnvironmentFile=/etc/bulwark/bulwark.env
 ExecStart=/usr/bin/node /opt/bulwark/server.js
 Restart=on-failure
 RestartSec=5
+SuccessExitStatus=143
 
 # Hardening
 NoNewPrivileges=true
