@@ -1,0 +1,24 @@
+[Unit]
+Description=Bulwark JMAP Webmail
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=bulwark
+Group=bulwark
+WorkingDirectory=/opt/bulwark
+EnvironmentFile=/etc/bulwark/bulwark.env
+ExecStart=/usr/bin/node /opt/bulwark/server.js
+Restart=on-failure
+RestartSec=5
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/bulwark
+
+[Install]
+WantedBy=multi-user.target

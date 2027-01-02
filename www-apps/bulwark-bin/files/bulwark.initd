@@ -1,0 +1,27 @@
+#!/sbin/openrc-run
+
+name="Bulwark JMAP Webmail"
+description="Self-hosted JMAP webmail client"
+
+command="/usr/bin/node"
+command_args="/opt/bulwark/server.js"
+command_user="bulwark:bulwark"
+command_background="yes"
+directory="/opt/bulwark"
+pidfile="/run/${RC_SVCNAME}.pid"
+
+output_log="/var/log/bulwark.log"
+error_log="/var/log/bulwark.log"
+
+depend() {
+	need net
+	after net
+}
+
+start_pre() {
+	if [ -f /etc/bulwark/bulwark.env ]; then
+		set -a
+		. /etc/bulwark/bulwark.env
+		set +a
+	fi
+}
